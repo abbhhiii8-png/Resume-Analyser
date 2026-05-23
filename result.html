@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Result - ResumeAI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header style="display: flex; justify-content: space-between; align-items: center;">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-file-signature"></i> ResumeAI
+            </a>
+            <a href="upload.html" class="btn btn-outline">Analyze Another</a>
+        </header>
+
+        <main>
+            <h1 class="animate-fade-in" style="margin-bottom: 0.5rem;">Analysis Report</h1>
+            <p class="animate-fade-in delay-1" style="color: var(--text-muted); margin-bottom: 2rem;">Filename: <span id="display-filename" style="color: var(--text-main);">resume.pdf</span></p>
+
+            <div class="dashboard">
+                <!-- Left Column: Score -->
+                <div class="glass-card score-card animate-fade-in delay-2">
+                    <h2 style="margin-bottom: 2rem;">ATS Match Score</h2>
+                    <div class="circular-progress" id="score-circle">
+                        <div class="progress-value"><span id="score-text">0</span><span>%</span></div>
+                    </div>
+                    <p class="score-label" id="score-label">Evaluating...</p>
+                </div>
+
+                <!-- Right Column: Details -->
+                <div class="details-container animate-fade-in delay-3">
+                    
+                    <div class="detail-card">
+                        <h3><i class="fa-solid fa-tags"></i> Skills Detected</h3>
+                        <div class="skills-list" id="skills-container">
+                            <!-- Skills injected here -->
+                            <span class="skill-tag" style="opacity: 0.5;">Loading...</span>
+                        </div>
+                    </div>
+
+                    <div class="detail-card">
+                        <h3><i class="fa-solid fa-lightbulb"></i> Actionable Suggestions</h3>
+                        <ul class="suggestions-list" id="suggestions-container">
+                            <!-- Suggestions injected here -->
+                            <li>Loading suggestions...</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-card">
+                        <h3><i class="fa-solid fa-align-left"></i> Resume Summary</h3>
+                        <p class="summary-text" id="summary-container">
+                            Loading summary...
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="js/main.js"></script>
+    <script>
+        // Result page specific initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof initResultPage === 'function') {
+                initResultPage();
+            }
+        });
+    </script>
+</body>
+</html>

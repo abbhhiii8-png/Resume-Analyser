@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Resume - ResumeAI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-file-signature"></i> ResumeAI
+            </a>
+        </header>
+
+        <main class="upload-container">
+            <div class="glass-card animate-fade-in">
+                <h2>Upload Your Resume</h2>
+                <p class="text-muted" style="margin-top: 0.5rem; color: var(--text-muted);">Supported format: PDF</p>
+                
+                <div class="upload-area" id="drop-zone">
+                    <input type="file" id="file-input" accept=".pdf">
+                    <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                    <h3 class="upload-text" id="upload-text">Drag & drop your PDF here</h3>
+                    <p class="upload-hint">or click to browse files</p>
+                </div>
+
+                <div class="progress-section" id="progress-section">
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" id="progress-bar"></div>
+                    </div>
+                    <p class="progress-status" id="progress-status">Uploading...</p>
+                </div>
+
+                <div style="margin-top: 2rem;">
+                    <button class="btn btn-primary" id="analyze-btn" disabled>Analyze Resume</button>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="js/main.js"></script>
+</body>
+</html>
